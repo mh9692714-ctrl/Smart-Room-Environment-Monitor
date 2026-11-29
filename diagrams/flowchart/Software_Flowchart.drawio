@@ -1,0 +1,207 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="cdR2ecIwcPh8TJMcFrCu">
+    <mxGraphModel dx="5125" dy="4820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TD\n    A([Start]) --&gt; B[Initialize ESP32 and Sensors]\n    B --&gt; C[Connect to Wi-Fi]\n    C --&gt; D[Start HTTP Web Server]\n    D --&gt; E[Sensor Warm-up and Calibration]\n    E --&gt; F[Read Sensor Values]\n    F --&gt; G[Process Temperature, Humidity, Gas and Motion]\n    G --&gt; H{Alarm Condition?}\n    H --&gt;|Yes| I[Activate LED and Buzzer]\n    H --&gt;|No| J[Deactivate LED and Buzzer]\n    I --&gt; K[Update System Status]\n    J --&gt; K\n    K --&gt; L[Serve Dashboard and API Data]\n    L --&gt; M[Continue Monitoring]\n    M --&gt; F\n\n    classDef start fill:#DCFCE7,stroke:#16A34A,color:#14532D\n    classDef process fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E\n    classDef decision fill:#FEF3C7,stroke:#D97706,color:#92400E\n    classDef alarm fill:#FEE2E2,stroke:#DC2626,color:#991B1B\n    classDef normal fill:#DCFCE7,stroke:#16A34A,color:#14532D\n\n    class A start\n    class B,C,D,E,F,G,K,L,M process\n    class H decision\n    class I alarm\n    class J normal&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="MssFxa3OAA8V1Ou9M2eS-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Start" mermaidId="n:A" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Start" id="MssFxa3OAA8V1Ou9M2eS-2">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="45" width="171" x="-2180" y="-3270" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Initialize ESP32 and Sensors" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Initialize ESP32 and Sensors" id="MssFxa3OAA8V1Ou9M2eS-3">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2170" y="-3185" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Connect to Wi-Fi" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Connect to Wi-Fi" id="MssFxa3OAA8V1Ou9M2eS-4">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="45" width="152" x="-2170" y="-3078" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Start HTTP Web Server" mermaidId="n:D" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Start HTTP Web Server" id="MssFxa3OAA8V1Ou9M2eS-5">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2170" y="-2993" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sensor Warm-up and Calibration" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Sensor Warm-up and Calibration" id="MssFxa3OAA8V1Ou9M2eS-6">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2170" y="-2886" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Read Sensor Values" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Read Sensor Values" id="MssFxa3OAA8V1Ou9M2eS-7">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2170" y="-2780" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Process Temperature, Humidity, Gas and Motion" mermaidId="n:G" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Process Temperature, Humidity, Gas and Motion" id="MssFxa3OAA8V1Ou9M2eS-8">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="-2234" y="-2673" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Alarm Condition?" mermaidId="n:H" mermaidBaseStyle="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#92400E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Alarm Condition?" id="MssFxa3OAA8V1Ou9M2eS-9">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="rhombus;html=1;strokeWidth=2;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#92400E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="208" width="208" x="-2262" y="-2526" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Activate LED and Buzzer" mermaidId="n:I" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#991B1B;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Activate LED and Buzzer" id="MssFxa3OAA8V1Ou9M2eS-10">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#991B1B;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2330" y="-2217" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Deactivate LED and Buzzer" mermaidId="n:J" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Deactivate LED and Buzzer" id="MssFxa3OAA8V1Ou9M2eS-11">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2138" y="-2217" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Update System Status" mermaidId="n:K" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Update System Status" id="MssFxa3OAA8V1Ou9M2eS-12">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2234" y="-2110" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Serve Dashboard and API Data" mermaidId="n:L" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Serve Dashboard and API Data" id="MssFxa3OAA8V1Ou9M2eS-13">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2234" y="-2004" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Continue Monitoring" mermaidId="n:M" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Continue Monitoring" id="MssFxa3OAA8V1Ou9M2eS-14">
+          <mxCell parent="MssFxa3OAA8V1Ou9M2eS-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="-2175" y="-1897" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;B#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-15">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;C#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-16">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:C-&gt;D#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-17">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:D-&gt;E#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-18">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E-&gt;F#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-19">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:F-&gt;G#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.35;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-20">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.35;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2116" y="-2693" />
+                <mxPoint x="-2158" y="-2693" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:G-&gt;H#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-21">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Yes" mermaidId="e:H-&gt;I#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.35;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Yes" id="MssFxa3OAA8V1Ou9M2eS-22">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.35;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="MssFxa3OAA8V1Ou9M2eS-10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2189" y="-2298" />
+                <mxPoint x="-2254" y="-2298" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="No" mermaidId="e:H-&gt;J#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.65;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="No" id="MssFxa3OAA8V1Ou9M2eS-23">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.65;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="MssFxa3OAA8V1Ou9M2eS-11">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2127" y="-2298" />
+                <mxPoint x="-2062" y="-2298" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:I-&gt;K#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-24">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2254" y="-2130" />
+                <mxPoint x="-2180" y="-2130" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:J-&gt;K#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-25">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2062" y="-2130" />
+                <mxPoint x="-2136" y="-2130" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:K-&gt;L#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-26">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:L-&gt;M#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-27">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2158" y="-1917" />
+                <mxPoint x="-2121" y="-1917" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:M-&gt;F#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=0;entryX=0.64;entryY=0.99;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="MssFxa3OAA8V1Ou9M2eS-28">
+          <mxCell edge="1" parent="MssFxa3OAA8V1Ou9M2eS-1" source="MssFxa3OAA8V1Ou9M2eS-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.64;exitY=0;entryX=0.64;entryY=0.99;strokeWidth=2;targetPerimeterSpacing=4;" target="MssFxa3OAA8V1Ou9M2eS-7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-2077" y="-1917" />
+                <mxPoint x="-1966" y="-1917" />
+                <mxPoint x="-1966" y="-1970" />
+                <mxPoint x="-1966" y="-2077" />
+                <mxPoint x="-1966" y="-2183" />
+                <mxPoint x="-1966" y="-2267" />
+                <mxPoint x="-1966" y="-2422" />
+                <mxPoint x="-1966" y="-2620" />
+                <mxPoint x="-1966" y="-2693" />
+                <mxPoint x="-2072" y="-2693" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,4 +1,3 @@
-
 # Smart Room Environment & Safety Monitor
 
 ![ESP32](https://img.shields.io/badge/ESP32-IoT-blue)
@@ -7,7 +6,9 @@
 ![Platform](https://img.shields.io/badge/Platform-Embedded%20Systems-purple)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-An ESP32-based IoT system designed to monitor indoor environmental conditions, detect motion, and provide real-time monitoring through a responsive web dashboard accessible from desktop and mobile devices.
+An ESP32-based IoT system designed to monitor indoor environmental conditions, detect motion, provide automated safety alerts, and deliver real-time monitoring through a responsive web dashboard accessible from desktop and mobile devices.
+
+**Designed & Developed by Mohamed Hassan**
 
 ---
 
@@ -46,7 +47,7 @@ An ESP32-based IoT system designed to monitor indoor environmental conditions, d
 
 The Smart Room Environment & Safety Monitor combines embedded systems, environmental sensors, wireless communication, and web technologies into a single IoT prototype.
 
-The system collects environmental readings, processes sensor data, detects motion, and provides visual alerts through an integrated web interface.
+The system collects environmental readings, processes sensor data, detects motion, provides visual and audible alerts, and displays real-time information through an integrated web interface.
 
 ## Key Features
 
@@ -55,6 +56,7 @@ The system collects environmental readings, processes sensor data, detects motio
 - Relative gas sensor readings.
 - PIR motion detection.
 - LED-based environmental alerts.
+- Audible alarm system.
 - Integrated ESP32 web server.
 - Responsive desktop and mobile dashboard.
 - Environmental data visualization.
@@ -90,8 +92,11 @@ The system collects environmental readings, processes sensor data, detects motio
 | MQ-135 | Relative gas sensor readings |
 | HC-SR501 | Motion detection |
 | Green LED | Visual alert indicator |
+| 12V Buzzer | Audible alert indicator |
+| Transistor Driver Circuit | Buzzer switching |
 | 220Ω Resistor | LED current limiting |
 | 2 × 10kΩ Resistors | Analog voltage divider |
+| 10kΩ Resistor | DHT22 data pull-up |
 | Breadboard | Circuit assembly |
 | Jumper Wires | Electrical connections |
 
@@ -103,10 +108,78 @@ The system collects environmental readings, processes sensor data, detects motio
 | MQ-135 Analog Output | GPIO 34 | 5V |
 | HC-SR501 Output | GPIO 27 | 5V |
 | Green LED | GPIO 25 | GPIO Output |
+| Buzzer Driver | GPIO 26 | External 12V |
 
 All components share a common ground.
 
 The MQ-135 analog output is connected through a voltage divider to protect the ESP32 ADC input.
+
+The 12V buzzer is controlled through a transistor driver circuit rather than directly from the ESP32 GPIO pin.
+
+---
+
+## Engineering Design
+
+### System Architecture
+
+The system architecture illustrates the relationship between environmental sensors, ESP32 processing, automated alerts, wireless communication, and the responsive web dashboard.
+
+<p align="center">
+  <img src="diagrams/architecture/System_Architecture.svg" width="100%">
+</p>
+
+[View SVG](diagrams/architecture/System_Architecture.svg) | [Editable Draw.io Source](diagrams/architecture/System_Architecture.drawio)
+
+### Breadboard Wiring Diagram
+
+The breadboard simulation was developed using Wokwi to demonstrate sensor connections, GPIO configuration, and basic system behavior.
+
+<p align="center">
+  <img src="diagrams/wokwi/breadboard-wiring.png" width="100%">
+</p>
+
+**Simulation Resources**
+
+- [Wokwi Project Link](diagrams/wokwi/wokwi-project.txt)
+- [Wiring Configuration](diagrams/wokwi/diagram.json)
+- [Simulation Source Code](diagrams/wokwi/sketch.ino)
+- [Required Libraries](diagrams/wokwi/libraries.txt)
+- [Simulation Demonstration Video](diagrams/wokwi/wokwi-simulation.mp4)
+
+Note: The Wokwi simulation uses an MQ-2 sensor model as a substitute for the physical MQ-135 sensor. The simulated buzzer represents the audible alert functionality.
+
+### Electrical Schematic
+
+The electrical schematic was developed using KiCad to document the sensor interfaces, voltage divider, power connections, LED indicator, and buzzer driver circuit.
+
+<p align="center">
+  <img src="diagrams/schematic/Smart_Room_Schematic.svg" width="100%">
+</p>
+
+[View SVG](diagrams/schematic/Smart_Room_Schematic.svg) | [Download PDF](diagrams/schematic/Smart_Room_Schematic.pdf)
+
+### Electrical Rules Check (ERC)
+
+The schematic was checked using KiCad Electrical Rules Check.
+
+![ERC Errors](https://img.shields.io/badge/ERC%20Errors-0-brightgreen)
+![ERC Warnings](https://img.shields.io/badge/ERC%20Warnings-0-brightgreen)
+
+<p align="center">
+  <img src="diagrams/schematic/kicad-erc-validation.png" width="100%">
+</p>
+
+The ERC result documents the schematic validation under the configured electrical rules. It does not constitute hardware safety certification.
+
+### Software Flowchart
+
+The software flowchart illustrates the high-level firmware workflow, from system initialization and Wi-Fi connection to sensor acquisition, alarm decisions, dashboard updates, and continuous monitoring.
+
+<p align="center">
+  <img src="diagrams/flowchart/Software_Flowchart.svg" width="65%">
+</p>
+
+[View SVG](diagrams/flowchart/Software_Flowchart.svg) | [Editable Draw.io Source](diagrams/flowchart/Software_Flowchart.drawio)
 
 ---
 
@@ -122,15 +195,16 @@ The system consists of five main layers:
 
 ## Technologies Used
 
-- ESP32
-- Arduino Framework
-- C++
-- HTML
-- CSS
-- JavaScript
-- HTTP
-- JSON
-- Wi-Fi Networking
+| Category | Technologies |
+|---|---|
+| Microcontroller | ESP32 |
+| Firmware | Arduino Framework, C++ |
+| Web Interface | HTML, CSS, JavaScript |
+| Communication | HTTP, JSON, Wi-Fi |
+| Circuit Simulation | Wokwi |
+| Electrical Design | KiCad |
+| Engineering Diagrams | Draw.io |
+| Version Control | Git, GitHub |
 
 ## Getting Started
 
@@ -155,6 +229,7 @@ The system consists of five main layers:
 | Gas Sensor Testing | [Watch Demo](demo/gas-sensor-test.mp4) |
 | Motion Detection | [Watch Demo](demo/motion-detection.mp4) |
 | Environmental Alarm | [Watch Demo](demo/alarm-test.mp4) |
+| Wokwi Simulation | [Watch Demo](diagrams/wokwi/wokwi-simulation.mp4) |
 
 ## Testing & Validation
 
@@ -167,9 +242,26 @@ The system consists of five main layers:
 | Humidity Monitoring | Verified |
 | Motion Detection | Verified |
 | LED Alert System | Verified |
+| Audible Alert System | Verified |
 | Desktop Dashboard | Verified |
 | Mobile Dashboard | Verified |
+| Wokwi Circuit Simulation | Verified |
+| KiCad Electrical Rules Check | 0 Errors / 0 Warnings |
 | Gas Sensor Calibration | Further validation required |
+
+---
+
+## Project Poster
+
+The engineering project poster presents the complete system overview, hardware design, software workflow, dashboard interface, and project applications.
+
+<p align="center">
+  <img src="diagrams/poster/Smart_Room_Poster.png" width="100%">
+</p>
+
+<p align="center">
+  <a href="diagrams/poster/Smart_Room_Poster.pdf"><b>Download Full Engineering Poster (PDF)</b></a>
+</p>
 
 ---
 
@@ -180,10 +272,15 @@ The system consists of five main layers:
 - [Testing and Validation](images/testing/)
 - [Dashboard Screenshots](images/dashboard/)
 - [Demonstration Videos](demo/)
+- [Wokwi Simulation](diagrams/wokwi/)
+- [Electrical Schematic](diagrams/schematic/)
+- [System Architecture](diagrams/architecture/)
+- [Software Flowchart](diagrams/flowchart/)
+- [Project Poster](diagrams/poster/)
 
 ## Repository Structure
 
-```text
+```
 Smart-Room-Environment-Monitor/
 ├── Smart_Room_Monitor.ino
 ├── README.md
@@ -193,23 +290,34 @@ Smart-Room-Environment-Monitor/
 │   ├── assembly/
 │   ├── testing/
 │   └── dashboard/
-└── demo/
-    ├── dashboard-desktop.mp4
-    ├── dashboard-mobile.mp4
-    ├── gas-sensor-test.mp4
-    ├── motion-detection.mp4
-    └── alarm-test.mp4
+├── demo/
+│   ├── dashboard-desktop.mp4
+│   ├── dashboard-mobile.mp4
+│   ├── gas-sensor-test.mp4
+│   ├── motion-detection.mp4
+│   └── alarm-test.mp4
+└── diagrams/
+    ├── wokwi/
+    │   ├── diagram.json
+    │   ├── sketch.ino
+    │   ├── libraries.txt
+    │   ├── wokwi-project.txt
+    │   ├── breadboard-wiring.png
+    │   └── wokwi-simulation.mp4
+    ├── schematic/
+    │   ├── Smart_Room_Schematic.pdf
+    │   ├── Smart_Room_Schematic.svg
+    │   └── kicad-erc-validation.png
+    ├── architecture/
+    │   ├── System_Architecture.svg
+    │   └── System_Architecture.drawio
+    ├── flowchart/
+    │   ├── Software_Flowchart.svg
+    │   └── Software_Flowchart.drawio
+    └── poster/
+        ├── Smart_Room_Poster.pdf
+        └── Smart_Room_Poster.png
 ```
-
-## Engineering Diagrams
-
-The following engineering documents are planned for the next documentation update:
-
-- Electrical Schematic
-- Breadboard Wiring Diagram
-- System Architecture Diagram
-- Software Flowchart
-- Project Poster
 
 ## Future Improvements
 
@@ -224,6 +332,12 @@ The following engineering documents are planned for the next documentation updat
 
 This project is an educational IoT prototype. The MQ-135 readings are not calibrated gas concentration measurements. The system is not intended to replace certified gas detectors or professional safety equipment.
 
+## Author
+
+**Mohamed Hassan**
+
+Designed and developed as an individual engineering project focused on embedded systems, IoT, and environmental monitoring.
+
 ## License
 
 This project is licensed under the MIT License.
@@ -234,6 +348,8 @@ See the [LICENSE](LICENSE) file for details.
 
 <p align="center">
   <b>Smart Room Environment & Safety Monitor</b>
+  <br>
+  Designed & Developed by Mohamed Hassan
   <br>
   Embedded Systems | Internet of Things | Environmental Monitoring
 </p>
