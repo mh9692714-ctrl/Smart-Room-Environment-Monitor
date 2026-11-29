@@ -18,6 +18,8 @@ An ESP32-based IoT system designed to monitor indoor environmental conditions, d
   <img src="images/dashboard/dashboard-desktop.png" width="100%">
 </p>
 
+> The displayed sensor readings were captured during real-world testing of the physical prototype inside my personal room.
+
 ## Mobile Experience
 
 <table align="center">
@@ -48,6 +50,8 @@ An ESP32-based IoT system designed to monitor indoor environmental conditions, d
 The Smart Room Environment & Safety Monitor combines embedded systems, environmental sensors, wireless communication, and web technologies into a single IoT prototype.
 
 The system collects environmental readings, processes sensor data, detects motion, provides visual and audible alerts, and displays real-time information through an integrated web interface.
+
+The project is designed for indoor environmental monitoring and safety awareness in residential rooms, offices, laboratories, and other indoor environments.
 
 ## Key Features
 
@@ -231,6 +235,35 @@ The system consists of five main layers:
 | Environmental Alarm | [Watch Demo](demo/alarm-test.mp4) |
 | Wokwi Simulation | [Watch Demo](diagrams/wokwi/wokwi-simulation.mp4) |
 
+---
+
+## Real-World Testing Environment
+
+The system was physically assembled, deployed, and tested inside my personal room to evaluate its functionality under real indoor environmental conditions.
+
+The dashboard screenshots, environmental charts, and physical hardware demonstration videos presented in this repository were captured during practical testing of the actual ESP32-based prototype, rather than generated using simulated or artificial sensor data.
+
+### Practical Testing Conditions
+
+| Test | Testing Environment and Method |
+|---|---|
+| Temperature Monitoring | Actual ambient temperature measurements inside my room. |
+| Humidity Monitoring | Actual indoor humidity measurements during system operation. |
+| Gas Sensor Response | A nearby gas source was intentionally introduced during functional testing to observe changes in the sensor readings. |
+| Motion Detection | Physical movement within the monitored room to verify PIR sensor responsiveness. |
+| Visual and Audible Alerts | Observation of the system's response to sensor-triggered alarm conditions. |
+| Desktop and Mobile Monitoring | Accessing the ESP32-hosted dashboard from desktop and mobile devices over the local Wi-Fi network. |
+
+### Interpretation of Recorded Measurements
+
+The environmental readings displayed throughout this repository reflect the actual conditions of my room at the time of testing.
+
+Elevated gas sensor readings observed in the dashboard screenshots, environmental charts, or demonstration videos may correspond to intentional gas sensor response testing and should not be interpreted as evidence of an actual gas leak or hazardous indoor air conditions.
+
+The MQ-135 sensor readings are relative and uncalibrated. They demonstrate sensor responsiveness and system functionality rather than precise gas concentrations, certified air quality measurements, or validated safety thresholds.
+
+The physical prototype testing and Wokwi simulation are documented separately to distinguish real-world measurements from simulated system behavior.
+
 ## Testing & Validation
 
 | Function | Status |
@@ -245,6 +278,8 @@ The system consists of five main layers:
 | Audible Alert System | Verified |
 | Desktop Dashboard | Verified |
 | Mobile Dashboard | Verified |
+| Physical Indoor Testing | Completed |
+| Gas Sensor Response Testing | Functionally Verified |
 | Wokwi Circuit Simulation | Verified |
 | KiCad Electrical Rules Check | 0 Errors / 0 Warnings |
 | Gas Sensor Calibration | Further validation required |
@@ -330,13 +365,17 @@ Smart-Room-Environment-Monitor/
 
 ## Disclaimer
 
-This project is an educational IoT prototype. The MQ-135 readings are not calibrated gas concentration measurements. The system is not intended to replace certified gas detectors or professional safety equipment.
+This project is an educational IoT prototype designed for indoor environmental monitoring and safety awareness.
+
+The environmental measurements documented in this repository were collected under specific real-world testing conditions and should not be considered representative of all indoor environments.
+
+The MQ-135 readings are not calibrated gas concentration measurements. The system is not intended to replace certified gas detectors, fire alarms, or professional safety equipment.
 
 ## Author
 
 **Mohamed Hassan**
 
-Designed and developed as an individual engineering project focused on embedded systems, IoT, and environmental monitoring.
+Designed, developed, assembled, and tested as an individual engineering project focused on embedded systems, IoT, environmental monitoring, and indoor safety awareness.
 
 ## License
 
